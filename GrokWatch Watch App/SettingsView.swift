@@ -80,6 +80,19 @@ struct SettingsView: View {
             Section {
                 Button("Cerrar sesión", role: .destructive) { auth.logout() }
             }
+
+            Section {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(VersionGrok.texto).font(.caption.weight(.semibold))
+                    Text("Creada el \(VersionGrok.creadaTexto)")
+                        .font(.caption2)
+                        .foregroundStyle(.secondary)
+                }
+            } header: {
+                Text("Acerca")
+            } footer: {
+                Text("GrokWatch existe desde hace \(VersionGrok.edadTexto).")
+            }
         }
         .navigationTitle("Ajustes")
     }
