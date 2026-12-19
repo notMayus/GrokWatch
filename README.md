@@ -11,6 +11,32 @@ I'm a medical student, not a professional developer. I built this over a few day
 
 ---
 
+## 📅 When this was built
+
+This repository has a single commit, so GitHub shows only the day I uploaded the code — not when the app was actually made. The real dates, taken from the project files on my Mac:
+
+| | Date (UTC−4, Bolivia) | Evidence |
+|---|---|---|
+| **Project started** | **Sunday 29 November 2026, ~20:49** | `Compartido/Keychain.swift` — the first file I wrote by hand |
+| Xcode project created | 29 November 2026, 21:13 | `GrokWatch.xcodeproj`, the asset catalog and both test targets — the files Xcode writes when a project is created — all timestamped 21:13:52–53 |
+| First backup of my own | 29 November 2026, 21:30 | first file in my local `respaldos/` folder |
+| **Uploaded to GitHub** | **Sunday 13 December 2026, 17:51** | the only commit in this repo (`git log`) |
+
+So there are **14 days of work between the first line of code and this repository existing**, and none of it shows in the commit history.
+
+<details>
+<summary>How solid is this, and what I'm leaving out</summary>
+
+These are **file modification times**, not creation times: macOS birth timestamps weren't available through the tooling I used. For files that were never edited again — the Xcode template files for the test targets, the asset catalog — modification time is effectively creation time, and three independent ones agree on the same minute, which is what makes 29 November the date I trust.
+
+One file does carry an older timestamp: `GrokWatch Watch App/GrokWatch Watch App-Bridging-Header.h`, dated 19 October 2026. It is 104 bytes and contains nothing but the stock comment Xcode puts in a new bridging header. Xcode copies that file from its own templates and the template's date comes with it, so the date belongs to my Xcode install, not to this project. I'm excluding it, and saying so rather than quietly dropping it.
+
+The app itself carries the start date in code — `Compartido/VersionGrok.swift` — written as a constant on purpose. Build dates change on every build and file dates are lost the moment anything is copied, backed up or uploaded here, which is exactly how the original date went missing in the first place.
+
+</details>
+
+---
+
 ## ✨ Features
 
 | | Apple Watch | iPhone |
@@ -97,6 +123,8 @@ Open `GrokWatch.xcodeproj`, set your own **Team** and **Bundle Identifier** (the
 ## 🇪🇸 Resumen en español
 
 **GrokWatch** es una app personal para Apple Watch y iPhone que me permite hablar con Grok por texto y por voz usando mi suscripción de X Premium. Soy estudiante de Medicina y la construí en pocos días con Xcode y un asistente de programación con IA (Claude), probando cada paso en mi reloj y mi iPhone reales.
+
+**La empecé el domingo 29 de noviembre de 2026 por la noche** y la subí aquí el 13 de diciembre, en un solo commit. Esos 14 días de trabajo no aparecen en el historial de GitHub; arriba está el detalle de las fechas y de en qué me baso para afirmarlas.
 
 Lo más interesante del proceso:
 - El reloj **no permite conexiones de voz en tiempo real**, así que el **iPhone hace de puente**: recibe mi voz del reloj, habla con Grok y le devuelve la respuesta.
